@@ -46,9 +46,9 @@ inputs:
     default: strict
   version:
     description: >
-      Version of cargo-nextest to install, such as 0.9.149. A leading "v" is
+      Version of cargo-nextest to install, such as 0.9.152. A leading "v" is
       ignored.
-    default: "0.9.149"
+    default: "0.9.152"
 
 runs:
   using: composite

@@ -38,7 +38,7 @@ jobs:
   # pins. Then installs each again, which must come from the cache.
   install-test:
     docker:
-      - image: cimg/rust:1.99.1
+      - image: cimg/rust:1.100.1
     steps:
       - checkout
       - rust-quality-orb/install: *install
@@ -86,7 +86,7 @@ jobs:
       - run:
           name: Verify msrv With rustup Checks With The Toolchain's rustc, Not The Pinned One
           command: |
-            # The pinned 1.99.1 comes first on the PATH, and would build the dirty fixture's LazyLock.
+            # The pinned 1.100.1 comes first on the PATH, and would build the dirty fixture's LazyLock.
             if bash tests/run_command.sh msrv working_dir=tests/fixtures/dirty toolchain_source=rustup > /tmp/run.log 2>&1; then
               cat /tmp/run.log
               echo "FAIL: msrv passed on the dirty fixture with $(rustc --version) first on the PATH."
@@ -229,7 +229,7 @@ jobs:
   # Installs Rust and every tool on an Arm machine, and runs the checks there.
   arm64-test:
     docker:
-      - image: cimg/rust:1.99.1
+      - image: cimg/rust:1.100.1
     resource_class: arm.medium
     steps:
       - checkout
@@ -269,7 +269,7 @@ jobs:
   # Every check passes on the clean fixture, with the real tools, and writes its reports.
   checks-test:
     docker:
-      - image: cimg/rust:1.99.1
+      - image: cimg/rust:1.100.1
     steps:
       - checkout
       - rust-quality-orb/install: *install
@@ -349,7 +349,7 @@ jobs:
   # report_only.
   findings-test:
     docker:
-      - image: cimg/rust:1.99.1
+      - image: cimg/rust:1.100.1
     steps:
       - checkout
       - rust-quality-orb/install: *install
@@ -462,7 +462,7 @@ jobs:
   # on its rust-version, the dirty one doesn't.
   msrv-rustup-test:
     docker:
-      - image: cimg/rust:1.99.1
+      - image: cimg/rust:1.100.1
     steps:
       - checkout
       - rust-quality-orb/msrv:

@@ -751,6 +751,8 @@ run coverage clean nextest=true
 check "runs the tests with nextest when nextest is true" called_with cargo-llvm-cov llvm-cov nextest --no-report
 run coverage clean STUB_COV_LINES="0 0" "ignore_filename_regex=src/" report_only=true
 check "fails when it measured no lines, even with report_only" said "ERROR: cargo-llvm-cov measured no lines (ignore_filename_regex may match every file)"
+run coverage clean "ignore_filename_regex=@generated/"
+check "passes ignore_filename_regex as one word, which cargo-llvm-cov never reads as an @argument file" called_with cargo-llvm-cov llvm-cov report --ignore-filename-regex=@generated/
 run coverage clean "extra_args=--release --target x86_64-unknown-linux-gnu --no-cfg-coverage"
 check "gives report the options that say where the run's objects are" called_with cargo-llvm-cov llvm-cov report --json --release --target x86_64-unknown-linux-gnu
 check "but not the others" not_called_with cargo-llvm-cov report --no-cfg-coverage

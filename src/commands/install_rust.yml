@@ -71,9 +71,9 @@ parameters:
       not recommended. Components are always checked against the manifest.
   version:
     type: string
-    default: "1.99.1"
+    default: "1.100.1"
     description: >
-      Version of Rust to install, such as 1.99.1: a stable release from
+      Version of Rust to install, such as 1.100.1: a stable release from
       1.56.0 on. A leading "v" is ignored, and environment variables are
       expanded.
 steps:

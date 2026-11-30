@@ -77,8 +77,10 @@ RQ_ARGS+=(${RQ_EXTRA_ARGS[@]+"${RQ_EXTRA_ARGS[@]}"})
 # report measures the packages the run selected: without --workspace or -p,
 # it would measure only the package in working_dir.
 REPORT_ARGS=(llvm-cov report "${RQ_PACKAGE_ARGS[@]}")
+# One word, so a regex starting with @ isn't read as an argument file, as
+# cargo-llvm-cov 0.9.2 and later read any argument that starts with @.
 if [[ -n "${IGNORE}" ]]; then
-    REPORT_ARGS+=(--ignore-filename-regex "${IGNORE}")
+    REPORT_ARGS+=("--ignore-filename-regex=${IGNORE}")
 fi
 # report must find the objects the run built, so it gets the options in
 # extra_args that decide where they are: --release, --target, --doctests and

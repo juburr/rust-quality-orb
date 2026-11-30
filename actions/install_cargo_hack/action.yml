@@ -45,9 +45,9 @@ inputs:
     default: strict
   version:
     description: >
-      Version of cargo-hack to install, such as 0.6.45. A leading "v" is
+      Version of cargo-hack to install, such as 0.6.46. A leading "v" is
       ignored.
-    default: "0.6.45"
+    default: "0.6.46"
 
 runs:
   using: composite

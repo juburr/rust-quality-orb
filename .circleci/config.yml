@@ -42,7 +42,7 @@ jobs:
   # YAML passes every parameter its script reads.
   test-commands:
     docker:
-      - image: cimg/rust:1.99.1
+      - image: cimg/rust:1.100.1
     steps:
       - checkout
       - run:
