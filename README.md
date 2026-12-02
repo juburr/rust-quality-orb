@@ -101,12 +101,12 @@ flowchart LR
 version: 2.1
 
 orbs:
-  rust-quality: juburr/rust-quality-orb@0.2.0
+  rust-quality: juburr/rust-quality-orb@0.2.1
 
 jobs:
   quality:
     docker:
-      - image: cimg/rust:1.99.1
+      - image: cimg/rust:1.100.1
     steps:
       - checkout
       - rust-quality/install:
@@ -137,13 +137,13 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v7
-      - uses: juburr/rust-quality-orb/actions/install@v0.2.0
+      - uses: juburr/rust-quality-orb/actions/install@v0.2.1
         with:
           tools: rust cargo-nextest
-      - uses: juburr/rust-quality-orb/actions/fmt@v0.2.0
-      - uses: juburr/rust-quality-orb/actions/lint@v0.2.0
-      - uses: juburr/rust-quality-orb/actions/docs@v0.2.0
-      - uses: juburr/rust-quality-orb/actions/test@v0.2.0
+      - uses: juburr/rust-quality-orb/actions/fmt@v0.2.1
+      - uses: juburr/rust-quality-orb/actions/lint@v0.2.1
+      - uses: juburr/rust-quality-orb/actions/docs@v0.2.1
+      - uses: juburr/rust-quality-orb/actions/test@v0.2.1
 ```
 
 Each check writes its reports to `/tmp/rust-quality-reports` and stores them as artifacts, even when it fails. See [GitHub Actions](#-github-actions) for how the actions map to the orb's commands.
@@ -166,7 +166,7 @@ Start a check with `report_only`, which writes every finding to the reports and 
 ```yaml
 - rust-quality/install:
     tools: rust cargo-nextest cargo-llvm-cov
-    rust_version: 1.99.1
+    rust_version: 1.100.1
     components: clippy,rustfmt,llvm-tools
 ```
 
@@ -187,7 +187,7 @@ With `partition`, each of the job's parallel nodes runs its share of the tests (
 jobs:
   test:
     docker:
-      - image: cimg/rust:1.99.1
+      - image: cimg/rust:1.100.1
     parallelism: 4
     steps:
       - checkout
@@ -285,7 +285,7 @@ Installs the tools named in `tools`, each verified against the orb's checksum ta
 | Parameter | Default | Description |
 | --- | --- | --- |
 | `tools` | `cargo-nextest,cargo-llvm-cov,cargo-hack,cargo-semver-checks,cargo-shear` | The tools to install, separated by commas or spaces: `rust` or `rustup` (not both), `cargo-nextest`, `cargo-llvm-cov`, `cargo-hack`, `cargo-semver-checks`, `cargo-shear`. An unknown name fails the step. The toolchain installs first. |
-| `rust_version`, `rustup_version`, `cargo_nextest_version`, `cargo_llvm_cov_version`, `cargo_hack_version`, `cargo_semver_checks_version`, `cargo_shear_version` | `1.99.1`, `1.29.2`, `0.9.149`, `0.9.1`, `0.6.45`, `0.51.0`, `1.14.0` | Each tool's version, used when `tools` names it. |
+| `rust_version`, `rustup_version`, `cargo_nextest_version`, `cargo_llvm_cov_version`, `cargo_hack_version`, `cargo_semver_checks_version`, `cargo_shear_version` | `1.100.1`, `1.29.3`, `0.9.152`, `0.9.2`, `0.6.46`, `0.51.0`, `1.14.1` | Each tool's version, used when `tools` names it. |
 | `components` | `clippy,rustfmt` | With `rust` or `rustup`, the components to install besides rustc, cargo and the standard library: `clippy` (for `lint`), `rustfmt` (`fmt`), `llvm-tools` (`coverage`), `rust-src`. |
 | `targets` | *(empty)* | With `rust` or `rustup`, the targets to install the standard library for besides the machine's own. |
 | `toolchain` | *(empty)* | With `rustup`, the toolchain to install, such as `stable` or `nightly-2026-10-01`. Empty installs the one `rust-toolchain.toml` names, or else stable. |
@@ -413,24 +413,24 @@ Each of the orb's commands has a GitHub Action of the same name. The actions run
 
 | Action | Orb command |
 | --- | --- |
-| `juburr/rust-quality-orb/actions/install@v0.2.0` | [`rust-quality/install`](#rust-qualityinstall) |
-| `juburr/rust-quality-orb/actions/install_rust@v0.2.0`, `install_rustup`, `install_cargo_nextest`, `install_cargo_llvm_cov`, `install_cargo_hack`, `install_cargo_semver_checks`, `install_cargo_shear` | [`rust-quality/install_<tool>`](#rust-qualityinstall_tool) |
-| `juburr/rust-quality-orb/actions/fmt@v0.2.0` | [`rust-quality/fmt`](#rust-qualityfmt) |
-| `juburr/rust-quality-orb/actions/lint@v0.2.0` | [`rust-quality/lint`](#rust-qualitylint) |
-| `juburr/rust-quality-orb/actions/docs@v0.2.0` | [`rust-quality/docs`](#rust-qualitydocs) |
-| `juburr/rust-quality-orb/actions/test@v0.2.0` | [`rust-quality/test`](#rust-qualitytest) |
-| `juburr/rust-quality-orb/actions/coverage@v0.2.0` | [`rust-quality/coverage`](#rust-qualitycoverage) |
-| `juburr/rust-quality-orb/actions/msrv@v0.2.0` | [`rust-quality/msrv`](#rust-qualitymsrv) |
-| `juburr/rust-quality-orb/actions/features@v0.2.0` | [`rust-quality/features`](#rust-qualityfeatures) |
-| `juburr/rust-quality-orb/actions/unused_deps@v0.2.0` | [`rust-quality/unused_deps`](#rust-qualityunused_deps) |
-| `juburr/rust-quality-orb/actions/semver_checks@v0.2.0` | [`rust-quality/semver_checks`](#rust-qualitysemver_checks) |
+| `juburr/rust-quality-orb/actions/install@v0.2.1` | [`rust-quality/install`](#rust-qualityinstall) |
+| `juburr/rust-quality-orb/actions/install_rust@v0.2.1`, `install_rustup`, `install_cargo_nextest`, `install_cargo_llvm_cov`, `install_cargo_hack`, `install_cargo_semver_checks`, `install_cargo_shear` | [`rust-quality/install_<tool>`](#rust-qualityinstall_tool) |
+| `juburr/rust-quality-orb/actions/fmt@v0.2.1` | [`rust-quality/fmt`](#rust-qualityfmt) |
+| `juburr/rust-quality-orb/actions/lint@v0.2.1` | [`rust-quality/lint`](#rust-qualitylint) |
+| `juburr/rust-quality-orb/actions/docs@v0.2.1` | [`rust-quality/docs`](#rust-qualitydocs) |
+| `juburr/rust-quality-orb/actions/test@v0.2.1` | [`rust-quality/test`](#rust-qualitytest) |
+| `juburr/rust-quality-orb/actions/coverage@v0.2.1` | [`rust-quality/coverage`](#rust-qualitycoverage) |
+| `juburr/rust-quality-orb/actions/msrv@v0.2.1` | [`rust-quality/msrv`](#rust-qualitymsrv) |
+| `juburr/rust-quality-orb/actions/features@v0.2.1` | [`rust-quality/features`](#rust-qualityfeatures) |
+| `juburr/rust-quality-orb/actions/unused_deps@v0.2.1` | [`rust-quality/unused_deps`](#rust-qualityunused_deps) |
+| `juburr/rust-quality-orb/actions/semver_checks@v0.2.1` | [`rust-quality/semver_checks`](#rust-qualitysemver_checks) |
 
-The per-tool install actions are `juburr/rust-quality-orb/actions/install_rust@v0.2.0`, `juburr/rust-quality-orb/actions/install_rustup@v0.2.0`, `juburr/rust-quality-orb/actions/install_cargo_nextest@v0.2.0`, `juburr/rust-quality-orb/actions/install_cargo_llvm_cov@v0.2.0`, `juburr/rust-quality-orb/actions/install_cargo_hack@v0.2.0`, `juburr/rust-quality-orb/actions/install_cargo_semver_checks@v0.2.0` and `juburr/rust-quality-orb/actions/install_cargo_shear@v0.2.0`.
+The per-tool install actions are `juburr/rust-quality-orb/actions/install_rust@v0.2.1`, `juburr/rust-quality-orb/actions/install_rustup@v0.2.1`, `juburr/rust-quality-orb/actions/install_cargo_nextest@v0.2.1`, `juburr/rust-quality-orb/actions/install_cargo_llvm_cov@v0.2.1`, `juburr/rust-quality-orb/actions/install_cargo_hack@v0.2.1`, `juburr/rust-quality-orb/actions/install_cargo_semver_checks@v0.2.1` and `juburr/rust-quality-orb/actions/install_cargo_shear@v0.2.1`.
 
 To upload clippy's findings to GitHub code scanning (the job needs `permissions: security-events: write`), point the upload at the SARIF report:
 
 ```yaml
-      - uses: juburr/rust-quality-orb/actions/lint@v0.2.0
+      - uses: juburr/rust-quality-orb/actions/lint@v0.2.1
         with:
           report_only: "true"
       - uses: github/codeql-action/upload-sarif@v4
@@ -441,7 +441,7 @@ To upload clippy's findings to GitHub code scanning (the job needs `permissions:
 
 How they differ from the orb's commands:
 
-- **Versions.** An action is referenced by the repository's release tag, such as `v0.2.0`, the same tag the orb is published from. There is no moving major tag yet. For the strongest pinning, use the tag's commit SHA: `juburr/rust-quality-orb/actions/lint@<sha> # v0.2.0`.
+- **Versions.** An action is referenced by the repository's release tag, such as `v0.2.1`, the same tag the orb is published from. There is no moving major tag yet. For the strongest pinning, use the tag's commit SHA: `juburr/rust-quality-orb/actions/lint@<sha> # v0.2.0`.
 - **Inputs are strings.** Write booleans and numbers quoted, such as `report_only: "true"`.
 - **Environment variables.** The orb expands `$NAME` in its parameters with the CircleCI CLI, which GitHub's runners don't have, so the actions take values as they are. Use GitHub's expressions instead, such as `rust_version: ${{ vars.RUST_RELEASE }}`.
 - **Splitting tests.** `partition` reads CircleCI's `CIRCLE_NODE_TOTAL` and `CIRCLE_NODE_INDEX`. On GitHub, set them in the job's `env` from a matrix to split the tests the same way.
@@ -488,7 +488,7 @@ A run record is a JSON document, described by [`schemas/run-record.v1.json`](sch
 
 ## 💻 Supported Platforms
 
-Linux executors and runners on `x86_64` (amd64) and `aarch64`/`arm64` (arm64), including CircleCI [Arm resource classes](https://circleci.com/docs/using-arm/) and GitHub's `ubuntu-24.04-arm` runners. macOS and Windows aren't supported yet: `install` fails on them rather than install a binary that can't run. CI runs every command on `cimg/rust:1.99.1` (Docker, amd64) with the pinned Rust and with the image's rustup, installs rustup on `cimg/base`, installs and runs the checks on an Arm Docker executor and on a machine executor without Rust, and runs every action on GitHub's amd64 and arm64 runners.
+Linux executors and runners on `x86_64` (amd64) and `aarch64`/`arm64` (arm64), including CircleCI [Arm resource classes](https://circleci.com/docs/using-arm/) and GitHub's `ubuntu-24.04-arm` runners. macOS and Windows aren't supported yet: `install` fails on them rather than install a binary that can't run. CI runs every command on `cimg/rust:1.100.1` (Docker, amd64) with the pinned Rust and with the image's rustup, installs rustup on `cimg/base`, installs and runs the checks on an Arm Docker executor and on a machine executor without Rust, and runs every action on GitHub's amd64 and arm64 runners.
 
 The scripts need bash 4 or newer, `jq`, `awk`, `tar`, `gzip`, `curl` or `wget`, and the standard coreutils, including `mktemp`, `sha256sum` and `sha512sum`; `install_rust` uses `xz` when it is there, for smaller downloads. Building Rust code needs a C compiler to link with: cimg/rust, CircleCI's machine images and GitHub's runners have one.
 
@@ -530,13 +530,13 @@ Each tool's `src/install/<tool>/install_hash.sh -v <version>` makes its table en
 
 | Tool | Versions in the table | Installed from | Checked against before an entry is added |
 | --- | --- | --- | --- |
-| Rust | Every stable release, 1.56.0 – 1.99.1 | The release's channel manifest from `static.rust-lang.org`, then each component archive it lists, checked against the manifest's SHA-256 | The manifest's OpenPGP signature, made with the Rust project's release key (`108F 6620 5EAE B0AA A8DD 5E1C 85AB 96E6 FA1B E5FE`, pinned in the script), and its published SHA-256 |
-| rustup | 1.28.0 – 1.29.2 | `rustup-init` from `static.rust-lang.org/rustup/archive` | The SHA-256 published beside it |
-| cargo-nextest | 0.9.140 – 0.9.149 (0.9.147 was never released) | The static (musl) GitHub release archive | The SHA-256 [taiki-e/install-action](https://github.com/taiki-e/install-action)'s manifest records for the archive |
-| cargo-llvm-cov | 0.8.0 – 0.9.1 | The same | The same |
-| cargo-hack | 0.6.38 – 0.6.45 | The same | The same |
+| Rust | Every stable release, 1.56.0 – 1.100.1 | The release's channel manifest from `static.rust-lang.org`, then each component archive it lists, checked against the manifest's SHA-256 | The manifest's OpenPGP signature, made with the Rust project's release key (`108F 6620 5EAE B0AA A8DD 5E1C 85AB 96E6 FA1B E5FE`, pinned in the script), and its published SHA-256 |
+| rustup | 1.28.0 – 1.29.3 | `rustup-init` from `static.rust-lang.org/rustup/archive` | The SHA-256 published beside it |
+| cargo-nextest | 0.9.140 – 0.9.152 (0.9.147 was never released) | The static (musl) GitHub release archive | The SHA-256 [taiki-e/install-action](https://github.com/taiki-e/install-action)'s manifest records for the archive |
+| cargo-llvm-cov | 0.8.0 – 0.9.2 | The same | The same |
+| cargo-hack | 0.6.38 – 0.6.46 | The same | The same |
 | cargo-semver-checks | 0.44.0 – 0.51.0 | The same | The same |
-| cargo-shear | 1.10.0 – 1.14.0, except 1.12.0 – 1.12.3, which have no static Linux build | The same | The same |
+| cargo-shear | 1.10.0 – 1.14.1, except 1.12.0 – 1.12.3, which have no static Linux build | The same | The same |
 
 If you pin a version newer than this orb's table, `strict` fails until the orb is upgraded. Upgrade the orb (or open a PR adding the checksums) rather than opting out.
 

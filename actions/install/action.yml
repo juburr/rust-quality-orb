@@ -20,15 +20,15 @@ inputs:
   cargo_hack_version:
     description: >
       The cargo-hack version, when tools names it.
-    default: "0.6.45"
+    default: "0.6.46"
   cargo_llvm_cov_version:
     description: >
       The cargo-llvm-cov version, when tools names it.
-    default: "0.9.1"
+    default: "0.9.2"
   cargo_nextest_version:
     description: >
       The cargo-nextest version, when tools names it.
-    default: "0.9.149"
+    default: "0.9.152"
   cargo_semver_checks_version:
     description: >
       The cargo-semver-checks version, when tools names it.
@@ -36,7 +36,7 @@ inputs:
   cargo_shear_version:
     description: >
       The cargo-shear version, when tools names it.
-    default: "1.14.0"
+    default: "1.14.1"
   components:
     description: >
       With rust or rustup, the toolchain components to install besides rustc,
@@ -79,11 +79,11 @@ inputs:
   rust_version:
     description: >
       The Rust release, when tools names rust.
-    default: "1.99.1"
+    default: "1.100.1"
   rustup_version:
     description: >
       The rustup version, when tools names rustup.
-    default: "1.29.2"
+    default: "1.29.3"
   targets:
     description: >
       With rust or rustup, the targets to install the standard library for

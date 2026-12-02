@@ -64,9 +64,9 @@ inputs:
     default: strict
   version:
     description: >
-      Version of Rust to install, such as 1.99.1: a stable release from 1.56.0
+      Version of Rust to install, such as 1.100.1: a stable release from 1.56.0
       on. A leading "v" is ignored.
-    default: "1.99.1"
+    default: "1.100.1"
 
 runs:
   using: composite

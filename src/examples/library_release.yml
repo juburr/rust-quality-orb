@@ -7,11 +7,11 @@ description: >
 usage:
   version: 2.1
   orbs:
-    rust-quality: juburr/rust-quality-orb@0.2.0
+    rust-quality: juburr/rust-quality-orb@0.2.1
   jobs:
     release-checks:
       docker:
-        - image: cimg/rust:1.99.1
+        - image: cimg/rust:1.100.1
       steps:
         - checkout
         - rust-quality/install:

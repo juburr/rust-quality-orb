@@ -48,9 +48,9 @@ parameters:
       verification and is not recommended.
   version:
     type: string
-    default: "0.9.149"
+    default: "0.9.152"
     description: >
-      Version of cargo-nextest to install, such as 0.9.149. A leading "v" is
+      Version of cargo-nextest to install, such as 0.9.152. A leading "v" is
       ignored, and environment variables are expanded.
 steps:
   - when:

@@ -906,6 +906,8 @@ orb_install_main() {
 # is amd64, arm64, or noarch for a release that is the same everywhere.
 # tool_archive_member says which file each checksum covers.
 declare -A sha512sums=(
+    ["1.29.3/amd64"]="1e2d517569a3e6a9f810e6d0b8290892413da4fe3958ec5dfa81f37a448a9d8c5107b6da46eccf7ef2d1e6e6bcb25ebedbacd5ee0e395e8e980b8e2b35e78381"
+    ["1.29.3/arm64"]="e364de9565058284a99e7972e675cb0f7dc3caa6a9e4ac984cd7ac24f0baba27fd7c1e1676098237ac64a12bd54742c1c78a3c3c467469330df02e884b52ccfe"
     ["1.29.2/amd64"]="d6a77833551d2b0c1ab4e04a6c880b8761f29ffd2859858aabe127d46e5e22a884bd4ac5a89b4ffc7f612eb08217ed71867a09fbae00a1268bd49a4750a7b6e4"
     ["1.29.2/arm64"]="388121fc05dbba75ff9473152ee0bd5ad01498956d9b88125e2856abeaa9cda80af00e2fd1e45e45c9586ea9e9f7927df920dcac1cd2be01dc67dc85ce738566"
     ["1.29.1/amd64"]="ccee644b6d3a342d4f71e6f2d17a670828d4f413330024ed0d9e59edfa3318b9200c5ed0158477cc68aa6c95fbbfe09be912133acf729f70437b82b94e007b4a"

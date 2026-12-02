@@ -46,9 +46,9 @@ inputs:
     default: strict
   version:
     description: >
-      Version of cargo-shear to install, such as 1.14.0. A leading "v" is
+      Version of cargo-shear to install, such as 1.14.1. A leading "v" is
       ignored.
-    default: "1.14.0"
+    default: "1.14.1"
 
 runs:
   using: composite
